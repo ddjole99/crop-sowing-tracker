@@ -1,0 +1,9 @@
+{
+  "short_name": "Gazdinstvo",
+  "name": "Upravljanje gazdinstvom",
+  "icons": [{ "src": "corn.png", "type": "image/png", "sizes": "any" }],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#33691e",
+  "background_color": "#ffffff"
+}

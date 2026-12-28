@@ -1,0 +1,179 @@
+/* ========== GLOBAL RESET (bitno za header/footer) ========== */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== PAGE WRAPPER ========== */
+.pocetna-container{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2f3e1f;
+  min-height: 100vh;
+
+  display: flex;              /* <<< da footer ide na dno */
+  flex-direction: column;
+  align-items: stretch;       /* <<< header/footer full width */
+
+  background: radial-gradient(1200px 500px at 50% -100px, #ffffff 0%, #f5f9f3 55%, #eef6ea 100%);
+}
+
+
+
+/* Autentifikacija */
+.user-section, .auth-links{
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.welcome-msg{
+  background: rgba(241, 248, 233, 0.95);
+  color: #33691e;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Dugmići */
+.btn-login, .btn-register, .btn-logout{
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.2s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.btn-login{ background: #4caf50; color: #fff; }
+.btn-register{ background: #009688; color: #fff; }
+.btn-logout{ background: #f44336; color: #fff; }
+
+.btn-login:hover, .btn-register:hover, .btn-logout:hover{
+  filter: brightness(0.95);
+  transform: translateY(-2px);
+}
+
+/* ========== NAV ========== */
+.nav-menu{
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 12px 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn{
+  background: #e7f3df;
+  color: #2f3e1f;
+  border: 1px solid rgba(47, 62, 31, 0.12);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+  font-weight: 800;
+  box-shadow: 0 10px 20px rgba(20, 60, 20, 0.10);
+}
+
+.nav-btn:hover{
+  background: #dff0d2;
+  transform: translateY(-2px);
+}
+
+/* ========== MAIN PAGE AREA ========== */
+.page{
+  width: 100%;
+  padding: 18px 14px 28px;
+  flex: 1; /* <<< zauzme prostor između header i footer */
+}
+
+/* ========== DASHBOARD CARD ========== */
+.dashboard{
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(40, 80, 40, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(20, 60, 20, 0.12);
+  overflow: hidden;
+}
+
+.dashboard__head{
+  padding: 22px 22px 10px;
+  text-align: left;
+}
+
+.dashboard__title{
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #245a22;
+}
+
+.dashboard__desc{
+  margin: 0;
+  color: #45603b;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.dashboard__grid{
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 16px;
+  padding: 16px 22px 22px;
+}
+
+.dashboard__left, .dashboard__right{
+  min-width: 0;
+}
+
+@media (max-width: 900px){
+  .dashboard__grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== HERO (slika + overlay tekst) ========== */
+.hero{
+  background: linear-gradient(180deg, #8ec5e8 0%, #d9ecc7 42%, #7cb342 43%, #33691e 100%);
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 420px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+}
+
+.hero__overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%);
+}
+
+.hero__text{
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  color: #fff;
+}
+
+.hero .hero__text h3{
+  color: #fff;
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.hero__text p{
+  margin: 0;
+  opacity: 0.95;
+  line-height: 1.45;
+}
+
+

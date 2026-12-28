@@ -1,0 +1,161 @@
+/* ========== WEATHER WIDGET ========== */
+
+.weather-card{
+  position: relative;
+  border-radius: 16px;
+  padding: 16px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  max-height: 520px; 
+
+  border: 1px solid rgba(30, 90, 30, 0.10);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.10);
+
+   scrollbar-width: none; 
+}
+
+.weather-card::before{
+    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 420px at 20% 15%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(700px 300px at 85% 20%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(
+      180deg,
+      #b3e5fc 0%,   /* svetlo nebo */
+      #c8e6c9 55%,  /* polje */
+      #f1f8e9 100%
+    );
+}
+
+/* Sadržaj iznad wallpaper-a */
+.weather-card > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* Gornja traka */
+.weather-card__header{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  margin-bottom: 12px;
+}
+
+.weather-card__header h3{
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #1e4620;
+}
+
+.weather-card__meta{
+  font-size: 12px;
+  color: rgba(0,0,0,0.55);
+  white-space: nowrap;
+}
+
+.weather-error{
+  color: #b00020;
+  font-weight: 700;
+}
+
+/* Podnaslovi */
+.weather-card h4{
+  margin: 12px 0 10px;
+  font-size: 0.95rem;
+  color: #245a22;
+  font-weight: 900;
+}
+
+/* Grid kartice za 24h */
+.weather-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px){
+  .weather-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.weather-item{
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+
+  /* glass */
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(10px);
+
+  transition: transform 0.15s ease;
+}
+
+.weather-item:hover{
+  transform: translateY(-2px);
+}
+
+.weather-item .t{
+  font-size: 12px;
+  color: rgba(0,0,0,0.60);
+  font-weight: 700;
+}
+
+.weather-item .temp{
+  font-size: 22px;
+  font-weight: 900;
+  margin: 8px 0 6px;
+  color: #143d17;
+}
+
+.weather-item .small{
+  font-size: 12px;
+  color: rgba(0,0,0,0.70);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Lista 5 dana */
+.weather-list{
+  margin-top: 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+
+  background: rgba(255,255,255,0.58);
+  backdrop-filter: blur(10px);
+}
+
+.weather-row{
+  display: grid;
+  grid-template-columns: 1.5fr 0.5fr 0.8fr 0.8fr;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.weather-row:last-child{ border-bottom: none; }
+
+.weather-row .t{
+  color: rgba(0,0,0,0.72);
+  font-weight: 700;
+}
+
+.weather-row .temp{
+  font-weight: 900;
+  color: #143d17;
+}
+
+.weather-row .small{
+  font-size: 12px;
+  color: rgba(0,0,0,0.70);
+}

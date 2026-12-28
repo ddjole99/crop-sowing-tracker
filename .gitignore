@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+target/
+*.class
+*.log
+
+# Node
+node_modules/
+frontend/build/
+frontend/coverage/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+nbproject/
+nb-configuration.xml
+nbactions.xml
+.DS_Store
+Thumbs.db

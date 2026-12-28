@@ -1,0 +1,366 @@
+/* =============================
+   GLOBALNI STILOVI
+============================= */
+.setva-container {
+  padding: 30px;
+  background-color: #f9fdf8;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #2e7d32;
+  margin-bottom: 25px;
+}
+
+h3,
+h4 {
+  color: #2e7d32;
+  margin-top: 25px;
+}
+
+/* =============================
+   TABELA SETVI
+============================= */
+.setva-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  font-size: 15px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.setva-table th {
+  background-color: #81c784;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.setva-table td {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 10px;
+}
+
+.setva-table tr:hover {
+  background-color: #f1f8e9;
+}
+
+/* =============================
+   DUGMIĆI
+============================= */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s ease-in-out;
+}
+
+.btn-details {
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-right: 8px;
+  width: 100px; /* ili 120px, po potrebi */
+  text-align: center;
+
+}
+
+.btn-details:hover {
+  background-color: #1976d2;
+}
+
+.btn-delete {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  width: 100px; /* ili 120px, po potrebi */
+  text-align: center;
+}
+
+.btn-delete:hover {
+  background-color: #c62828;
+}
+
+.btn-add {
+  background-color: #43a047;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-left: 10px;
+}
+
+.btn-add:hover {
+  background-color: #2e7d32;
+}
+
+.btn-save {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.btn-save:hover {
+  background-color: #1b5e20;
+}
+
+.btn-close {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-top: 25px;
+}
+
+.btn-close:hover {
+  background-color: #2e7d32;
+}
+
+/* =============================
+   FORME
+============================= */
+.add-section {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+select,
+input[type="date"],
+input[type="number"],
+input[type="text"] {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #c8e6c9;
+  font-size: 14px;
+  flex: 1;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border-color: #66bb6a;
+  box-shadow: 0 0 3px #a5d6a7;
+}
+
+/* =============================
+   MODAL DETALJI SETVE
+============================= */
+.detalji-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.detalji-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 35px;
+  width: 75%;
+  max-width: 1000px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.detalji-content h3 {
+  margin-bottom: 20px;
+  color: #1b5e20;
+}
+
+.detalji-content p {
+  font-size: 16px;
+  margin: 6px 0;
+}
+
+.detalji-content b {
+  color: #2e7d32;
+}
+
+/* =============================
+   TABELA AKTIVNOSTI
+============================= */
+.stavke-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stavke-table th,
+.stavke-table td {
+  border: 1px solid #c4e0b1;
+  padding: 12px 15px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.stavke-table th {
+  background-color: #d8f3dc;
+  color: #2a5934;
+  font-weight: bold;
+}
+
+.stavke-table tr:nth-child(even) {
+  background-color: #f9fff9;
+}
+
+.stavke-table tr:hover {
+  background-color: #f0f8ef;
+}
+
+.stavke-table td:nth-child(1),
+.stavke-table td:nth-child(2) {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* =============================
+   ANIMACIJE
+============================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .detalji-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .setva-table th,
+  .setva-table td {
+    font-size: 13px;
+  }
+}
+/* =============================
+   EDIT MODE dugmići u modalu
+============================= */
+.btn-edit {
+  background-color: #ffb300;
+  color: #1f1f1f;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 25px;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.btn-edit:hover {
+  background-color: #ffa000;
+}
+
+.btn-cancel {
+  background-color: #9e9e9e;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 25px;
+  margin-right: 10px;
+}
+
+.btn-cancel:hover {
+  background-color: #757575;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+
+.export-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: flex-end; 
+}
+
+.btn-export-xlsx {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-export-xlsx:hover {
+  background-color: #1b5e20;
+}
+
+/* PDF dugme */
+.btn-export-pdf {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-export-pdf:hover {
+  background-color: #b71c1c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .export-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.form-row select {
+    min-width: 180px; /* Povećaj malo da bi stala i sorta */
+    width: auto;
+}
