@@ -8,6 +8,7 @@ Built with Spring Boot and React as a university project. The user interface is 
 ## Features
 
 - Registration with email verification, login with JWT
+- Two roles: viewers can only read, admins can also create, edit and delete
 - Create, edit, delete and search parcels and crops
 - Sowings with status, dates and a list of activities (type, date, cost)
 - Export of all sowings to Excel and PDF
@@ -68,6 +69,8 @@ Built with Spring Boot and React as a university project. The user interface is 
 
 Tables and the list of activity types are created on first start.
 
+A registered account can only read. To get an admin account, see [Roles](#roles).
+
 ### Without Docker
 
 You can use your own MySQL or MariaDB server (for example from XAMPP) and any SMTP server (for example a free [Mailtrap](https://mailtrap.io) sandbox). Skip step 2 and set these values in `.env`:
@@ -100,8 +103,26 @@ All settings are in `.env`, which is not committed.
 |---|---|
 | `DB_*` | MySQL connection |
 | `JWT_SECRET` | Token signing key, at least 32 characters |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Optional. First admin account, see [Roles](#roles) |
 | `MAIL_*` | SMTP server |
 | `OPENWEATHER_API_KEY` | Optional. Without it, everything except the forecast works |
+
+## Roles
+
+Permissions apply to parcels, crops and sowings.
+
+| Role | Permissions |
+|---|---|
+| `VIEWER` | `READ` (including export) |
+| `ADMIN` | `READ`, `WRITE`, `EDIT`, `DELETE` |
+
+Registration always creates a `VIEWER`. To create the first admin, set `ADMIN_USERNAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` and start the backend. The account is created only if neither the username nor the email is taken.
+
+To promote an existing account, run this and then log in again:
+
+```sql
+UPDATE administrator SET role = 'ADMIN' WHERE username = 'your-username';
+```
 
 ## API
 
@@ -137,6 +158,6 @@ mvn test
 
 ## Known limitations
 
-- Every registered user can see and edit all data. Roles exist in the model but are not enforced yet.
-- Unit tests cover JWT handling and crop mapping. Integration tests are the next step.
+- All users see the same data; there is no screen for managing roles.
+- Tests cover JWT handling, crop mapping, and roles on the crop endpoints. Tests against a real database are the next step.
 - The schema is managed by Hibernate (`ddl-auto=update`), not by migrations.
