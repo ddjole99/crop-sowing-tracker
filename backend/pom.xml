@@ -25,6 +25,8 @@
     <!-- POSTAVKE -->
     <properties>
         <java.version>17</java.version>
+        <!-- Da Mockito u testovima radi i na JDK novijem od 22 -->
+        <argLine>-Dnet.bytebuddy.experimental=true</argLine>
         <start-class>rs.ac.bg.fon.polj_gazdinstvo_spring.PoljoprivrednoGazdinstvoAplikacija</start-class>
     </properties>
 

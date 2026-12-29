@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,6 +35,7 @@ public class ParcelaController {
         this.parcelaService = parcelaService;
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping
     @Operation(summary = "Vrati sve Parcela entitete.")
     @ApiResponse(responseCode = "200", content = {
@@ -43,6 +45,7 @@ public class ParcelaController {
         return new ResponseEntity<>(parcelaService.findAll(), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping("/{id}")
     public ResponseEntity<ParcelaDto> getById(
             @NotNull(message = "Ne sme biti null.")
@@ -54,6 +57,7 @@ public class ParcelaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('WRITE')")
     @PostMapping
     @Operation(summary = "Kreiranje Parcela entiteta.")
     @ApiResponse(responseCode = "201", content = {
@@ -68,6 +72,7 @@ public class ParcelaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('DELETE')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteParcela(@PathVariable(value = "id") Long id) {
         try {
@@ -78,6 +83,7 @@ public class ParcelaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('EDIT')")
     @PutMapping("/{id}")
     @Operation(summary = "Azuriranje postojeceg Parcela entiteta.")
     @ApiResponse(responseCode = "200", content = {
@@ -94,6 +100,7 @@ public class ParcelaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping("/search")
     @Operation(summary = "Pretraga parcela po nazivu.")
     public ResponseEntity<List<ParcelaDto>> findParcele(@RequestParam String value) {

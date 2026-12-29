@@ -2,7 +2,9 @@ package rs.ac.bg.fon.polj_gazdinstvo_spring.dto.impl;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.util.Set;
 import rs.ac.bg.fon.polj_gazdinstvo_spring.dto.Dto;
+import rs.ac.bg.fon.polj_gazdinstvo_spring.entity.impl.Permission;
 import rs.ac.bg.fon.polj_gazdinstvo_spring.entity.impl.Role;
 
 public class AdministratorDto implements Dto {
@@ -40,6 +42,11 @@ public class AdministratorDto implements Dto {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    // Frontend po ovome odlucuje koja dugmad prikazuje
+    public Set<Permission> getPermissions() {
+        return role == null ? Set.of() : role.getPermissions();
     }
 
     

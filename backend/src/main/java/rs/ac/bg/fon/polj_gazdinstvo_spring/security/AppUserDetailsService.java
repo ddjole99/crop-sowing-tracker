@@ -1,6 +1,8 @@
 package rs.ac.bg.fon.polj_gazdinstvo_spring.security;
 
+import java.util.ArrayList;
 import java.util.List;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -21,6 +23,12 @@ public class AppUserDetailsService implements UserDetailsService{
     public UserDetails loadUserByUsername(String username){
         Administrator a=admini.findByUsername(username);
         if (a==null) throw new UsernameNotFoundException("Not found");
+
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new SimpleGrantedAuthority("ROLE_"+ a.getRole().name()));
+        a.getRole().getPermissions()
+                .forEach(p -> authorities.add(new SimpleGrantedAuthority(p.name())));
+
         return new User(
                 a.getUsername(),
                 a.getPasswordHash(),
@@ -28,9 +36,7 @@ public class AppUserDetailsService implements UserDetailsService{
                 true, //account non expired
                 true, // credentials non expired
                 true, // account non locked
-                List.of(new SimpleGrantedAuthority("ROLE_"+ a.getRole().name()))
-                
-                
+                authorities
         );
     }
 }

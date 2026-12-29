@@ -3,6 +3,7 @@ package rs.ac.bg.fon.polj_gazdinstvo_spring.controller;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import rs.ac.bg.fon.polj_gazdinstvo_spring.service.SetvaExportService;
@@ -18,6 +19,7 @@ public class SetvaExportController {
     this.exportService = exportService;
   }
 
+  @PreAuthorize("hasAuthority('READ')")
   @GetMapping("/xlsx")
   public ResponseEntity<byte[]> exportXlsx() throws Exception {
     byte[] data = exportService.exportXlsx();
@@ -29,6 +31,7 @@ public class SetvaExportController {
       .body(data);
   }
 
+  @PreAuthorize("hasAuthority('READ')")
   @GetMapping("/pdf")
   public ResponseEntity<byte[]> exportPdf() throws Exception {
     byte[] data = exportService.exportPdf();

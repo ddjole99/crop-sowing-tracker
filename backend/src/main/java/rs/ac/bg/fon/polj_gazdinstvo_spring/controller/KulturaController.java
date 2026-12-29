@@ -9,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -36,6 +37,7 @@ public class KulturaController {
         this.kulturaService = kulturaService;
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping
     @Operation(summary = "Vrati sve Kultura entitete.")
     @ApiResponse(responseCode = "200", content = {
@@ -45,6 +47,7 @@ public class KulturaController {
         return new ResponseEntity<>(kulturaService.findAll(), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping("/{id}")
     public ResponseEntity<KulturaDto> getById(
             @NotNull(message = "Ne sme biti null.")
@@ -56,6 +59,7 @@ public class KulturaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('WRITE')")
     @PostMapping
     @Operation(summary = "Kreiranje Kultura entiteta.")
     @ApiResponse(responseCode = "201", content = {
@@ -70,6 +74,7 @@ public class KulturaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('DELETE')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable(value = "id") Long id) {
         try {
@@ -80,6 +85,7 @@ public class KulturaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('EDIT')")
     @PutMapping("/{id}")
     @Operation(summary = "Azuriranje postojeceg Kultura entiteta.")
     @ApiResponse(responseCode = "200", content = {
@@ -96,6 +102,7 @@ public class KulturaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping("/search")
     @Operation(summary = "Pretraga kultura po nazivu.")
     public ResponseEntity<List<KulturaDto>> findKulture(@RequestParam String value) {

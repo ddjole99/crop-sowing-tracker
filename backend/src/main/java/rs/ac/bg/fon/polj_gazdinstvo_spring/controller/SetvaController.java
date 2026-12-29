@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,6 +36,7 @@ public class SetvaController {
         this.setvaService = setvaService;
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping
     @Operation(summary = "Vrati sve Setva entitete.")
     @ApiResponse(responseCode = "200", content = {
@@ -44,6 +46,7 @@ public class SetvaController {
         return new ResponseEntity<>(setvaService.findAll(), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasAuthority('READ')")
     @GetMapping("/{id}")
     public ResponseEntity<SetvaDto> getByIdSetva(
             @NotNull(message = "Ne sme biti null.")
@@ -55,6 +58,7 @@ public class SetvaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('WRITE')")
     @PostMapping
     @Operation(summary = "Kreiranje Setva entiteta.")
     @ApiResponse(responseCode = "201", content = {
@@ -70,6 +74,7 @@ public class SetvaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('DELETE')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable(value = "id") Long id) {
         try {
@@ -80,6 +85,7 @@ public class SetvaController {
         }
     }
 
+    @PreAuthorize("hasAuthority('EDIT')")
     @PutMapping("/{id}")
     @Operation(summary = "Azuriranje postojeceg Setva entiteta.")
     @ApiResponse(responseCode = "200", content = {

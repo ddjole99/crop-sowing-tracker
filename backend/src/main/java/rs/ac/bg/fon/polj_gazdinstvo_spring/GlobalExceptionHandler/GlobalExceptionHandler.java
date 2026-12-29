@@ -2,6 +2,7 @@ package rs.ac.bg.fon.polj_gazdinstvo_spring.GlobalExceptionHandler;
 
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.client.RestClientException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.mail.MailException;
@@ -65,6 +66,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<Map<String, String>> handleBadCredentials(BadCredentialsException ex) {
         return message(HttpStatus.UNAUTHORIZED, "Pogrešno korisničko ime ili lozinka.");
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Map<String, String>> handleAccessDenied(AccessDeniedException ex) {
+        return message(HttpStatus.FORBIDDEN, "Nemate dozvolu za ovu akciju.");
     }
 
     @ExceptionHandler(MailException.class)
