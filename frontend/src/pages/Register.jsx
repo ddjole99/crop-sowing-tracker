@@ -40,7 +40,7 @@ export default function Register({ onSuccess }) {
     <div className="auth-wrap">
       <div className="auth-card">
         <h2>Kreiraj nalog</h2>
-        <p>Registrujte se kao administrator vašeg gazdinstva</p>
+        <p>Registrujte nalog za pristup gazdinstvu</p>
 
         {err && <div className="auth-alert">{err}</div>}
         {ok && <div className="auth-success">{ok}</div>}

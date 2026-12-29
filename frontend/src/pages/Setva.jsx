@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import http from "../api/http.js";
+import { can } from "../auth/permissions";
 import "../css/Setva.css";
 
 export default function Setva() {
@@ -248,7 +249,9 @@ export default function Setva() {
                 <td>{s.status}</td>
                 <td>
                   <button className="btn-details" onClick={() => otvoriDetalje(s.setvaID)}>Detalji</button>
-                  <button className="btn-delete" onClick={() => obrisiSetvu(s.setvaID)}>Obriši</button>
+                  {can("DELETE") && (
+                    <button className="btn-delete" onClick={() => obrisiSetvu(s.setvaID)}>Obriši</button>
+                  )}
                 </td>
               </tr>
             );
@@ -393,7 +396,7 @@ export default function Setva() {
             <div className="modal-actions">
               {!isEditing ? (
                 <>
-                  <button onClick={startEdit} className="btn-edit">Izmeni</button>
+                  {can("EDIT") && <button onClick={startEdit} className="btn-edit">Izmeni</button>}
                   <button onClick={() => setPrikazDetalja(null)} className="btn-close">Zatvori</button>
                 </>
               ) : (
@@ -407,87 +410,89 @@ export default function Setva() {
         </div>
       )}
 
-      <div className="add-section">
-        <h3>➕ Dodaj novu setvu</h3>
-        <div className="form-row">
-          <select value={novaSetva.parcelaID} onChange={(e) => setNovaSetva({ ...novaSetva, parcelaID: e.target.value })}>
-            <option value="">-- Izaberi parcelu --</option>
-            {parcele.map((p) => (
-              <option key={p.parcelaID} value={p.parcelaID}>{p.naziv}</option>
-            ))}
-          </select>
+      {can("WRITE") && (
+        <div className="add-section">
+          <h3>➕ Dodaj novu setvu</h3>
+          <div className="form-row">
+            <select value={novaSetva.parcelaID} onChange={(e) => setNovaSetva({ ...novaSetva, parcelaID: e.target.value })}>
+              <option value="">-- Izaberi parcelu --</option>
+              {parcele.map((p) => (
+                <option key={p.parcelaID} value={p.parcelaID}>{p.naziv}</option>
+              ))}
+            </select>
 
-          <select value={novaSetva.kulturaID} onChange={(e) => setNovaSetva({ ...novaSetva, kulturaID: e.target.value })}>
-            <option value="">-- Izaberi kulturu --</option>
-            {kulture.map((k) => (
-              <option key={k.kulturaID} value={k.kulturaID}>
-                {k.naziv} ({k.sorta})
-              </option>
-            ))}
-          </select>
+            <select value={novaSetva.kulturaID} onChange={(e) => setNovaSetva({ ...novaSetva, kulturaID: e.target.value })}>
+              <option value="">-- Izaberi kulturu --</option>
+              {kulture.map((k) => (
+                <option key={k.kulturaID} value={k.kulturaID}>
+                  {k.naziv} ({k.sorta})
+                </option>
+              ))}
+            </select>
 
-          <input type="date" value={novaSetva.datumPocetka} onChange={(e) => setNovaSetva({ ...novaSetva, datumPocetka: e.target.value })} />
-          <input type="date" value={novaSetva.datumZavrsetka} onChange={(e) => setNovaSetva({ ...novaSetva, datumZavrsetka: e.target.value })} />
-          <select value={novaSetva.status} onChange={(e) => setNovaSetva({ ...novaSetva, status: e.target.value })}>
-            <option value="">-- Status setve --</option>
-            {statusi.map((st) => (
-              <option key={st} value={st}>{st}</option>
-            ))}
-          </select>
+            <input type="date" value={novaSetva.datumPocetka} onChange={(e) => setNovaSetva({ ...novaSetva, datumPocetka: e.target.value })} />
+            <input type="date" value={novaSetva.datumZavrsetka} onChange={(e) => setNovaSetva({ ...novaSetva, datumZavrsetka: e.target.value })} />
+            <select value={novaSetva.status} onChange={(e) => setNovaSetva({ ...novaSetva, status: e.target.value })}>
+              <option value="">-- Status setve --</option>
+              {statusi.map((st) => (
+                <option key={st} value={st}>{st}</option>
+              ))}
+            </select>
+          </div>
+
+          <h4>🌿 Dodaj aktivnosti (stavke)</h4>
+          <div className="form-row">
+            <input
+              type="text"
+              placeholder="Naziv aktivnosti"
+              value={novaStavka.naziv}
+              onChange={(e) => setNovaStavka({ ...novaStavka, naziv: e.target.value })}
+            />
+            <select value={novaStavka.aktivnostID} onChange={(e) => setNovaStavka({ ...novaStavka, aktivnostID: e.target.value })}>
+              <option value="">-- Izaberi aktivnost --</option>
+              {aktivnosti.map((a) => (
+                <option key={a.aktivnostID} value={a.aktivnostID}>{a.tipAktivnosti}</option>
+              ))}
+            </select>
+            <input type="date" value={novaStavka.datum} onChange={(e) => setNovaStavka({ ...novaStavka, datum: e.target.value })} />
+            <input type="number" placeholder="Cena(RSD)" value={novaStavka.cena} onChange={(e) => setNovaStavka({ ...novaStavka, cena: e.target.value })} />
+            <button className="btn-add" onClick={dodajStavku}>
+              {editIndex !== null ? "Ažuriraj" : "Dodaj stavku"}
+            </button>
+          </div>
+
+          {novaSetva.stavke.length > 0 && (
+            <table className="stavke-table">
+              <thead>
+                <tr>
+                  <th>Aktivnost</th>
+                  <th>Datum</th>
+                  <th>Cena</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                {novaSetva.stavke.map((stavka, i) => {
+                  const aktivnost = aktivnosti.find((a) => a.aktivnostID === Number(stavka.aktivnostID));
+                  return (
+                    <tr key={i}>
+                      <td>{aktivnost ? `${stavka.naziv} (${aktivnost.tipAktivnosti})` : ""}</td>
+                      <td>{stavka.datum}</td>
+                      <td>{stavka.cena}</td>
+                      <td>
+                        <button className="btn-details" onClick={() => izmeniStavku(i)}>Izmeni</button>
+                        <button className="btn-delete" onClick={() => obrisiStavku(i)}>Obriši</button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+
+          <button className="btn-save" onClick={sacuvajSetvu}>Sačuvaj setvu</button>
         </div>
-
-        <h4>🌿 Dodaj aktivnosti (stavke)</h4>
-        <div className="form-row">
-          <input
-            type="text"
-            placeholder="Naziv aktivnosti"
-            value={novaStavka.naziv}
-            onChange={(e) => setNovaStavka({ ...novaStavka, naziv: e.target.value })}
-          />
-          <select value={novaStavka.aktivnostID} onChange={(e) => setNovaStavka({ ...novaStavka, aktivnostID: e.target.value })}>
-            <option value="">-- Izaberi aktivnost --</option>
-            {aktivnosti.map((a) => (
-              <option key={a.aktivnostID} value={a.aktivnostID}>{a.tipAktivnosti}</option>
-            ))}
-          </select>
-          <input type="date" value={novaStavka.datum} onChange={(e) => setNovaStavka({ ...novaStavka, datum: e.target.value })} />
-          <input type="number" placeholder="Cena(RSD)" value={novaStavka.cena} onChange={(e) => setNovaStavka({ ...novaStavka, cena: e.target.value })} />
-          <button className="btn-add" onClick={dodajStavku}>
-            {editIndex !== null ? "Ažuriraj" : "Dodaj stavku"}
-          </button>
-        </div>
-
-        {novaSetva.stavke.length > 0 && (
-          <table className="stavke-table">
-            <thead>
-              <tr>
-                <th>Aktivnost</th>
-                <th>Datum</th>
-                <th>Cena</th>
-                <th>Akcije</th>
-              </tr>
-            </thead>
-            <tbody>
-              {novaSetva.stavke.map((stavka, i) => {
-                const aktivnost = aktivnosti.find((a) => a.aktivnostID === Number(stavka.aktivnostID));
-                return (
-                  <tr key={i}>
-                    <td>{aktivnost ? `${stavka.naziv} (${aktivnost.tipAktivnosti})` : ""}</td>
-                    <td>{stavka.datum}</td>
-                    <td>{stavka.cena}</td>
-                    <td>
-                      <button className="btn-details" onClick={() => izmeniStavku(i)}>Izmeni</button>
-                      <button className="btn-delete" onClick={() => obrisiStavku(i)}>Obriši</button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-
-        <button className="btn-save" onClick={sacuvajSetvu}>Sačuvaj setvu</button>
-      </div>
+      )}
     </div>
   );
 }

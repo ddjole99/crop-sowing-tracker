@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import http from "../api/http";
+import { can } from "../auth/permissions";
 import "../css/Parcela.css";
 
 export const Parcela = () => {
@@ -135,7 +136,9 @@ export const Parcela = () => {
           className="search-input"
         />
         <button onClick={handleRefresh} className="toolbar-btn refresh-btn">🔄 Osveži</button>
-        <button onClick={openAddForm} className="toolbar-btn add-btn">➕ Dodaj parcelu</button>
+        {can("WRITE") && (
+          <button onClick={openAddForm} className="toolbar-btn add-btn">➕ Dodaj parcelu</button>
+        )}
       </div>
 
       {loading && <p>Učitavanje...</p>}
@@ -163,8 +166,12 @@ export const Parcela = () => {
                 <td>{p.povrsina}</td>
                 <td>
                   <button className="details-btn" onClick={() => openDetails(p)}>🔍 Detalji</button>
-                  <button className="edit-btn" onClick={() => openEditForm(p)}>✏️ Izmeni</button>
-                  <button className="delete-btn" onClick={() => handleDelete(p.parcelaID)}>🗑 Obriši</button>
+                  {can("EDIT") && (
+                    <button className="edit-btn" onClick={() => openEditForm(p)}>✏️ Izmeni</button>
+                  )}
+                  {can("DELETE") && (
+                    <button className="delete-btn" onClick={() => handleDelete(p.parcelaID)}>🗑 Obriši</button>
+                  )}
                 </td>
               </tr>
             ))}
